@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GlassContainer extends StatelessWidget {
   final Widget child;
@@ -36,8 +36,10 @@ class GlassContainer extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                tintColor.withAlpha(((opacity + 0.06) * 255).round()),
-                tintColor.withAlpha((opacity * 255).round()),
+                tintColor.withAlpha(
+                  ((opacity + 0.06).clamp(0.0, 1.0) * 255).round(),
+                ),
+                tintColor.withAlpha((opacity.clamp(0.0, 1.0) * 255).round()),
               ],
             ),
             border: Border.all(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Weather {
   final String cityName;
@@ -32,7 +32,10 @@ class Weather {
   });
 
   factory Weather.fromJson(Map<String, dynamic> json) {
-    final main = json['main'] as Map<String, dynamic>;
+    final main = json['main'];
+    if (main is! Map<String, dynamic>) {
+      throw const FormatException('Missing weather "main" data.');
+    }
     final wind = json['wind'] as Map<String, dynamic>? ?? {};
     final sys = json['sys'] as Map<String, dynamic>? ?? {};
     final clouds = json['clouds'] as Map<String, dynamic>? ?? {};
@@ -47,10 +50,10 @@ class Weather {
       cityName: json['name'] as String? ?? 'Unknown',
       country: sys['country'] as String? ?? '',
       temperature: currentTemp,
-      feelsLike: (main['feels_like'] as num).toDouble(),
+      feelsLike: (main['feels_like'] as num? ?? currentTemp).toDouble(),
       tempMin: (main['temp_min'] as num? ?? currentTemp).toDouble(),
       tempMax: (main['temp_max'] as num? ?? currentTemp).toDouble(),
-      humidity: (main['humidity'] as num).toInt(),
+      humidity: (main['humidity'] as num? ?? 0).toInt(),
       windSpeed: (wind['speed'] as num? ?? 0).toDouble(),
       pressure: (main['pressure'] as num? ?? 1013).toInt(),
       visibilityMeters: (json['visibility'] as num? ?? 10000).toInt(),
@@ -69,8 +72,9 @@ class Weather {
       '${(visibilityMeters / 1000).toStringAsFixed(1)} km';
 
   IconData get conditionIcon {
-    if (conditionId >= 200 && conditionId < 300)
+    if (conditionId >= 200 && conditionId < 300) {
       return Icons.thunderstorm_rounded;
+    }
     if (conditionId >= 300 && conditionId < 400) return Icons.grain_rounded;
     if (conditionId >= 500 && conditionId < 600) return Icons.umbrella_rounded;
     if (conditionId >= 600 && conditionId < 700) return Icons.ac_unit_rounded;

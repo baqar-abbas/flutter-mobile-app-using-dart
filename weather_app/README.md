@@ -6,16 +6,17 @@ For the repository overview, see [`../README.md`](../README.md).
 
 ## Screenshots
 
-| Initial Load (`Karachi, PK`) | City Search (`London, GB`) |
-| :---: | :---: |
-| <img src="docs/screenshots/screenshot1.jpeg" width="260" alt="Weather Forecast home screen showing Karachi, PK" /> | <img src="docs/screenshots/screenshot2.jpeg" width="260" alt="Weather Forecast search result showing London, GB" /> |
+| Initial Load (`Karachi, PK`) | Clear Sky Search (`Dubai, AE`) | Metrics Grid (`London, GB`) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/new_ss1.jpeg" width="230" alt="Glassmorphic Weather Forecast home screen showing Karachi, PK" /> | <img src="docs/screenshots/new_ss2.jpeg" width="230" alt="Weather Forecast search result showing Dubai, AE with clear sky gradient" /> | <img src="docs/screenshots/new_ss3.jpeg" width="230" alt="Weather Forecast metrics grid showing London, GB" /> |
 
 ## Features & Architecture
 
-- [`lib/main.dart`](lib/main.dart) — Loads `.env` via `flutter_dotenv`, manages loading/error/data UI states, and renders the search bar and weather card.
-- [`lib/models/weather_model.dart`](lib/models/weather_model.dart) — `Weather` model parsing OpenWeatherMap JSON responses and mapping condition IDs (`2xx`–`8xx`) to Material icons.
+- [`lib/main.dart`](lib/main.dart) — Loads `.env` via `flutter_dotenv`, renders the weather-reactive gradient background, ambient glow orbs, search bar, popular city chips, pull-to-refresh, hero card (`H` / `L` temperatures), 6-tile metrics grid, and glass error banner.
+- [`lib/widgets/glass_container.dart`](lib/widgets/glass_container.dart) — Reusable frosted-glass container (`BackdropFilter` blur, gradient tint, and translucent border).
+- [`lib/models/weather_model.dart`](lib/models/weather_model.dart) — `Weather` model parsing OpenWeatherMap JSON responses (`temp`, `feels_like`, `temp_min`, `temp_max`, `humidity`, `pressure`, `visibility`, `clouds.all`) and mapping condition IDs (`2xx`–`8xx`) to Material icons and background gradients.
 - [`lib/services/weather_service.dart`](lib/services/weather_service.dart) — `WeatherService` handling HTTPS requests, 15s timeouts, API key resolution (`--dart-define` or `.env`), and HTTP error mapping (`401`, `404`, non-200).
-- [`test/widget_test.dart`](test/widget_test.dart) — Unit and widget tests covering JSON parsing, `WeatherService` error/success cases using `MockClient`, and search UI behavior.
+- [`test/widget_test.dart`](test/widget_test.dart) — Unit and widget tests covering JSON parsing, fallback defaults, `WeatherService` error/success cases using `MockClient`, and search/metrics UI rendering.
 
 ## Environment Setup
 
